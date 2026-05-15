@@ -1,38 +1,295 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #111827,
+    #312e81
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  overflow-x: hidden;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Animated Background */
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #ff1e56 0%, transparent 70%);
+  top: -200px;
+  left: -200px;
+  opacity: 0.4;
+  filter: blur(100px);
+  animation: floatOne 8s infinite alternate ease-in-out;
+  z-index: -1;
 }
 
-@keyframes App-logo-spin {
+body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #00fff7 0%, transparent 70%);
+  bottom: -200px;
+  right: -200px;
+  opacity: 0.3;
+  filter: blur(100px);
+  animation: floatTwo 10s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+@keyframes floatOne {
   from {
-    transform: rotate(0deg);
+    transform: translateY(0px) translateX(0px);
   }
   to {
-    transform: rotate(360deg);
+    transform: translateY(50px) translateX(50px);
+  }
+}
+
+@keyframes floatTwo {
+  from {
+    transform: translateY(0px) translateX(0px);
+  }
+  to {
+    transform: translateY(-50px) translateX(-30px);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: left;
+  }
+  50% {
+    background-position: right;
+  }
+  100% {
+    background-position: left;
+  }
+}
+
+/* Main Container */
+
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Neon Heading */
+
+h1 {
+  font-size: 4rem;
+  margin-bottom: 30px;
+  color: #fff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 5px #00fff7,
+    0 0 10px #00fff7,
+    0 0 20px #00fff7,
+    0 0 40px #00fff7;
+
+  animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    text-shadow:
+      0 0 10px #00fff7,
+      0 0 20px #00fff7;
+  }
+  to {
+    text-shadow:
+      0 0 20px #ff1e56,
+      0 0 40px #ff1e56;
+  }
+}
+
+/* Search Box */
+
+input {
+  width: 320px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 50px;
+  outline: none;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.2),
+    0 0 15px rgba(0,255,247,0.3);
+
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+input:focus {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 20px #00fff7,
+    0 0 40px rgba(0,255,247,0.5);
+}
+
+/* Button */
+
+button {
+  margin-top: 20px;
+  padding: 14px 35px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ff1e56, #ffac41);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.4s ease;
+
+  box-shadow:
+    0 0 15px rgba(255,30,86,0.5),
+    0 0 30px rgba(255,172,65,0.4);
+}
+
+button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow:
+    0 0 25px rgba(255,30,86,0.8),
+    0 0 50px rgba(255,172,65,0.7);
+}
+
+/* Pokemon Card */
+
+.pokemon-card {
+  margin-top: 50px;
+  width: 360px;
+  padding: 35px;
+  border-radius: 25px;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  box-shadow:
+    0 0 25px rgba(0,255,247,0.2),
+    0 0 50px rgba(255,30,86,0.15);
+
+  transition: 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pokemon-card::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255,255,255,0.1),
+    transparent
+  );
+  top: -50%;
+  left: -50%;
+  transform: rotate(25deg);
+  animation: shine 6s infinite linear;
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  to {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+.pokemon-card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+/* Pokemon Name */
+
+.pokemon-card h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #00fff7;
+
+  text-shadow:
+    0 0 10px #00fff7,
+    0 0 20px #00fff7;
+}
+
+/* Pokemon Image */
+
+.pokemon-card img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
+
+  transition: 0.5s ease;
+}
+
+.pokemon-card img:hover {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* Pokemon Info */
+
+.pokemon-card p {
+  margin-top: 15px;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 1px;
+}
+
+/* Error */
+
+.App p {
+  margin-top: 20px;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  input {
+    width: 90%;
+  }
+
+  .pokemon-card {
+    width: 90%;
   }
 }
